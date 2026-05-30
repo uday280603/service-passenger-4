@@ -1,0 +1,19 @@
+<mat-card class="mt-1 mb-5">
+    <mat-card-title>
+        <div class="form-group fullname" [ngClass]="{
+            checkedIn : getpassenger.checkedIn
+        }">
+            <input type="text" class="form-control" #passengerFullname [disabled]="!isInEditMode" [value]="getpassenger.fullname"> 
+        </div>
+
+    </mat-card-title>
+    <mat-card-content>
+        <p>Check In Date : {{getpassenger.checkInDate ? (getpassenger.checkInDate | date) : 'Not Check In Yet..!'}}</p>
+        <p>Children : {{getpassenger.children ? (getpassenger.children.length) : 0 }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+        <button mat-raised-button color="primary" *ngIf="!isInEditMode" (click)="isInEditMode=true">Edit</button>
+         <button mat-raised-button color="primary" *ngIf="isInEditMode" (click)="onUpdate()">Done</button>
+          <button mat-raised-button color="warn" (click)="onRemove(getpassenger.id)">Remove</button>
+    </mat-card-actions>
+</mat-card>
